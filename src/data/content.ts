@@ -16,7 +16,7 @@ const es = {
     description:
       'Portafolio de Benjamín Ávila: desarrollo fullstack, automatización y datos, con experiencia en TI y en ofertas técnicas.',
   },
-  nav: { profile: 'Perfil', arcoflow: 'ARCOFLOW', experience: 'Experiencia', skills: 'Habilidades', contact: 'Contacto', switchTo: 'EN', switchHref: '/en/', theme: 'Cambiar tema' },
+  nav: { profile: 'Perfil', arcoflow: 'ARCOFLOW', projects: 'Proyectos', experience: 'Experiencia', skills: 'Habilidades', contact: 'Contacto', switchTo: 'EN', switchHref: '/en/', theme: 'Cambiar tema' },
   hero: {
     status: 'Disponible para trabajo full-time',
     title: 'Convierto datos operativos en decisiones.',
@@ -70,6 +70,27 @@ const es = {
     ],
     stack: ['Python', 'Node.js', 'FastAPI', 'React', 'Vite', 'Tailwind', 'Chart.js', 'Pandas', 'Playwright', 'SQLite', 'Cloudflare Tunnel', 'Webhooks'],
   },
+  projects: {
+    title: 'Otros proyectos',
+    lead: 'Proyectos en equipo donde apliqué desarrollo, metodologías ágiles y trabajo con clientes reales.',
+    items: [
+      {
+        name: 'NeoFarma',
+        subtitle: 'Plataforma de trazabilidad regulatoria de medicamentos',
+        context: 'Ingeniería de Software II · UNAB · 2025 · cliente real del sector farmacéutico',
+        text: 'Sistema web para gestionar el registro sanitario de medicamentos en Chile: productos, trámites ante el ISP, lotes, costos y reportes exportables.',
+        stats: [ { value: '10', label: 'casos de uso implementados por mí' }, { value: '6', label: 'integrantes en el equipo' }, { value: '4', label: 'incrementos con Scrum++' } ],
+        roleTitle: 'Mi aporte',
+        role: [
+          'Resoluciones ISP de aprobación o rechazo y costos de trámites',
+          'Control de lotes (liberado o en cuarentena) y costos de análisis',
+          'Agentes de aduana, procedencia, transporte y país de fabricación',
+          'Revisión de diagramas de secuencia de los casos de uso',
+        ],
+        stack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'JavaScript', 'Git (ramas por módulo)'],
+      },
+    ],
+  },
   experience: {
     title: 'Experiencia',
     items: [
@@ -87,7 +108,7 @@ const es = {
     title: 'Habilidades',
     groups: [
       { name: 'Lenguajes', items: ['Python', 'Java', 'JavaScript', 'C/C++', 'SQL'] },
-      { name: 'Backend y APIs', items: ['FastAPI', 'Node.js', 'REST APIs', 'Arquitectura de software'] },
+      { name: 'Backend y APIs', items: ['FastAPI', 'Flask', 'Node.js', 'SQLAlchemy', 'REST APIs', 'Arquitectura de software'] },
       { name: 'Frontend y móvil', items: ['React', 'Next.js', 'Astro', 'HTML/CSS', 'Flutter'] },
       { name: 'Datos y BI', items: ['Pandas', 'ETL', 'Power BI', 'Oracle Database', 'SQLite'] },
       { name: 'Automatización', items: ['Playwright (RPA)', 'Webhooks', 'Bots'] },
@@ -111,7 +132,7 @@ const en: typeof es = {
     description:
       'Portfolio of Benjamín Ávila: fullstack development, automation and data, with experience in IT and technical bids.',
   },
-  nav: { profile: 'Profile', arcoflow: 'ARCOFLOW', experience: 'Experience', skills: 'Skills', contact: 'Contact', switchTo: 'ES', switchHref: '/', theme: 'Toggle theme' },
+  nav: { profile: 'Profile', arcoflow: 'ARCOFLOW', projects: 'Projects', experience: 'Experience', skills: 'Skills', contact: 'Contact', switchTo: 'ES', switchHref: '/', theme: 'Toggle theme' },
   hero: {
     status: 'Open to full-time roles',
     title: 'I turn operational data into decisions.',
@@ -165,6 +186,27 @@ const en: typeof es = {
     ],
     stack: ['Python', 'Node.js', 'FastAPI', 'React', 'Vite', 'Tailwind', 'Chart.js', 'Pandas', 'Playwright', 'SQLite', 'Cloudflare Tunnel', 'Webhooks'],
   },
+  projects: {
+    title: 'More projects',
+    lead: 'Team projects where I applied development, agile methods and work with real clients.',
+    items: [
+      {
+        name: 'NeoFarma',
+        subtitle: 'Regulatory traceability platform for pharmaceuticals',
+        context: 'Software Engineering II · UNAB · 2025 · real pharmaceutical-sector client',
+        text: 'Web system to manage drug registration in Chile: products, filings with the ISP regulator, batches, costs and exportable reports.',
+        stats: [ { value: '10', label: 'use cases I implemented' }, { value: '6', label: 'team members' }, { value: '4', label: 'Scrum++ increments' } ],
+        roleTitle: 'My contribution',
+        role: [
+          'ISP approval or rejection resolutions and filing costs',
+          'Batch control (released or quarantined) and analysis costs',
+          'Customs agents, origin, transport and country of manufacture',
+          'Review of the use-case sequence diagrams',
+        ],
+        stack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'JavaScript', 'Git (module branches)'],
+      },
+    ],
+  },
   experience: {
     title: 'Experience',
     items: [
@@ -182,7 +224,7 @@ const en: typeof es = {
     title: 'Skills',
     groups: [
       { name: 'Languages', items: ['Python', 'Java', 'JavaScript', 'C/C++', 'SQL'] },
-      { name: 'Backend & APIs', items: ['FastAPI', 'Node.js', 'REST APIs', 'Software architecture'] },
+      { name: 'Backend & APIs', items: ['FastAPI', 'Flask', 'Node.js', 'SQLAlchemy', 'REST APIs', 'Software architecture'] },
       { name: 'Frontend & mobile', items: ['React', 'Next.js', 'Astro', 'HTML/CSS', 'Flutter'] },
       { name: 'Data & BI', items: ['Pandas', 'ETL', 'Power BI', 'Oracle Database', 'SQLite'] },
       { name: 'Automation', items: ['Playwright (RPA)', 'Webhooks', 'Bots'] },

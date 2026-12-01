@@ -15,6 +15,7 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
     <nav class="links">
       <a href="#perfil">{t.nav.profile}</a>
       <a href="#arcoflow">{t.nav.arcoflow}</a>
+      <a href="#proyectos">{t.nav.projects}</a>
       <a href="#experiencia">{t.nav.experience}</a>
       <a href="#habilidades">{t.nav.skills}</a>
       <a href="#contacto">{t.nav.contact}</a>
@@ -120,6 +121,28 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
           ))}
         </ol>
       </div>
+    </section>
+
+    <section id="proyectos" class="band">
+      <div class="head reveal"><h2>{t.projects.title}</h2><p>{t.projects.lead}</p></div>
+      {t.projects.items.map((p) => (
+        <article class="proj card spot reveal">
+          <div class="proj-main">
+            <h3 class="proj-name">{p.name}</h3>
+            <p class="proj-sub">{p.subtitle}</p>
+            <p class="proj-ctx">{p.context}</p>
+            <p class="proj-text">{p.text}</p>
+            <div class="proj-stats">
+              {p.stats.map((st) => <div><b>{st.value}</b><span>{st.label}</span></div>)}
+            </div>
+          </div>
+          <div class="proj-side">
+            <h4>{p.roleTitle}</h4>
+            <ul class="checks">{p.role.map((r) => <li>{r}</li>)}</ul>
+            <div class="chips">{p.stack.map((x) => <span>{x}</span>)}</div>
+          </div>
+        </article>
+      ))}
     </section>
 
     <section id="experiencia" class="band">
