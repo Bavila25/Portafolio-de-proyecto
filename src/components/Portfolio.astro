@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import { content, contact, type Lang } from '../data/content';
+
+interface Props { lang: Lang }
+const t = content[Astro.props.lang];
+
+// Curva ilustrativa del tiempo de auditoría bajando un 96%.
+const pts = [100, 98, 97, 90, 72, 50, 30, 15, 8, 5, 4];
+const W = 300, H = 90;
+const line = pts.map((v, i) => `${(i / (pts.length - 1)) * W},${H - (v / 100) * (H - 8) - 4}`).join(' L');
+const area = `M0,${H} L${line} L${W},${H} Z`;
+---
+<Base title={t.meta.title} description={t.meta.description} lang={t.lang}>
+  <header class="nav">
+    <a class="brand" href={t.lang === 'es' ? '/' : '/en/'}><span class="logo">BÁ</span><span>Benjamín Ávila</span></a>
+    <nav class="links">
+      <a href="#perfil">{t.nav.profile}</a>
+      <a href="#arcoflow">{t.nav.arcoflow}</a>
+      <a href="#experiencia">{t.nav.experience}</a>
+      <a href="#habilidades">{t.nav.skills}</a>
+      <a href="#contacto">{t.nav.contact}</a>
+    </nav>
+    <div class="tools">
+      <a class="pill" href={t.nav.switchHref} data-lang-switch>{t.nav.switchTo}</a>
+      <button class="pill icon" id="theme" type="button" aria-label={t.nav.theme} title={t.nav.theme}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main transition:animate="fade">
+    <section class="hero band">
+      <div class="hero-copy">
+        <p class="status reveal"><span class="dot"></span>{t.hero.status}</p>
+        <h1 class="reveal" style="--d:1">{t.hero.title}</h1>
+        <p class="roles reveal" style="--d:2" data-roles={JSON.stringify(t.hero.roles)}>
+          <span class="mono">&gt;</span> <span class="typed">{t.hero.roles[0]}</span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <p class="intro reveal" style="--d:3">{t.hero.intro}</p>
+        <div class="cta reveal" style="--d:4">
+          <a class="btn primary magnetic" href="#arcoflow">{t.hero.ctaPrimary}</a>
+          <a class="btn ghost magnetic" href="#contacto">{t.hero.ctaSecondary}</a>
+        </div>
+        <ul class="facts reveal" style="--d:5">{t.hero.facts.map((f) => <li>{f}</li>)}</ul>
+      </div>
+
+      <div class="card dash tilt reveal" style="--d:2">
+        <small>{t.hero.card.label}</small>
+        <div class="kpis">
+          <div class="kpi yellow"><b><span data-count="96" data-prefix="−" data-suffix="%">−96%</span></b><span>{t.hero.card.m1}</span></div>
+          <div class="kpi"><b><span data-count="1545" data-lang={t.lang}>1.545</span></b><span>{t.hero.card.m2}</span></div>
+        </div>
+        <svg class="spark" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          <path class="area" d={area} />
+          <path class="line" d={`M${line}`} pathLength="1" />
+        </svg>
+        <small class="note">{t.hero.card.chart}</small>
+      </div>
+    </section>
+
+    <section id="perfil" class="band">
+      <div class="head reveal"><h2>{t.profile.title}</h2><p>{t.profile.lead}</p></div>
+      <div class="duo">
+        {t.profile.cards.map((c, i) => (
+          <article class={`card spot reveal ${i === 0 ? 'ti' : 'of'}`} style={`--d:${i + 1}`}>
+            <span class="tag">{c.tag}</span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="arcoflow" class="band case">
+      <div class="case-grid">
+        <div class="reveal">
+          <span class="kicker">{t.arcoflow.kicker}</span>
+          <h2>{t.arcoflow.title}</h2>
+          <p class="ctx">{t.arcoflow.context}</p>
+          <p>{t.arcoflow.text}</p>
+          <ul class="checks">{t.arcoflow.bullets.map((b) => <li>{b}</li>)}</ul>
+          <div class="chips">{t.arcoflow.stack.map((s) => <span>{s}</span>)}</div>
+        </div>
+        <div class="metrics">
+          {t.arcoflow.metrics.map((m, i) => (
+            <div class="metric card spot reveal" style={`--d:${i + 1}`}>
+              <b><span data-count={m.value} data-prefix={m.prefix} data-suffix={m.suffix} data-lang={t.lang}>{m.prefix}{m.value}{m.suffix}</span></b>
+              <span>{m.label}</span>
+              <i class="meter" style={`--w:${i === 0 ? 100 : 96}%`}></i>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="band">
+      <div class="xp-grid">
+        <div>
+          <h2 class="reveal">{t.experience.title}</h2>
+          <ol class="timeline">
+            {t.experience.items.map((x, i) => (
+              <li class="reveal" style={`--d:${i}`}>
+                <span class="period">{x.period}</span>
+                <h3>{x.role}</h3>
+                <p class="org">{x.org}</p>
+                <p>{x.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h2 class="reveal">{t.experience.eduTitle}</h2>
+          <ol class="timeline edu">
+            {t.experience.edu.map((x, i) => (
+              <li class="reveal" style={`--d:${i}`}>
+                <span class="period">{x.period}</span>
+                <h3>{x.role}</h3>
+                <p class="org">{x.org}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" class="band">
+      <h2 class="reveal">{t.skills.title}</h2>
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          {[0, 1].map(() => t.skills.groups.flatMap((g) => g.items).map((s) => <span>{s}</span>))}
+        </div>
+      </div>
+      <div class="skills">
+        {t.skills.groups.map((g, i) => (
+          <div class="card spot reveal" style={`--d:${i % 3}`}>
+            <h3>{g.name}</h3>
+            <div class="chips">{g.items.map((s) => <span>{s}</span>)}</div>
+          </div>
+        ))}
+      </div>
+      <p class="interests reveal">{t.skills.interests}</p>
+    </section>
+
+    <section id="contacto" class="band contact">
+      <div class="contact-box reveal">
+        <h2>{t.contact.title}</h2>
+        <p>{t.contact.text}</p>
+        <div class="cta">
+          <a class="btn primary magnetic" href={`mailto:${contact.email}`} data-copy={contact.email} data-copied={t.contact.copied}>{t.contact.email}</a>
+          <a class="btn ghost magnetic" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost magnetic" href={contact.github} target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="mail mono">{contact.email}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band foot">
+    <span>© {new Date().getFullYear()} Benjamín Ávila</span>
+    <span>{t.footer}</span>
+  </footer>
+</Base>
