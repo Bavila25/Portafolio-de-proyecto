@@ -30,10 +30,21 @@ const es = {
   },
   profile: {
     title: 'Un perfil, dos mundos',
-    lead: 'Entiendo cómo se construye la tecnología y también cómo se vende y se propone.',
-    cards: [
-      { tag: 'TI y desarrollo', title: 'Construyo la solución', text: 'Plataformas de monitoreo, motores ETL, APIs con FastAPI, bots de automatización (RPA) y dashboards en React y Power BI, desde la arquitectura hasta producción.' },
-      { tag: 'Ofertas técnicas', title: 'Propongo la solución', text: 'En el área de ofertas de Indra Group transformo requerimientos de clientes en propuestas de solución TI claras y competitivas.' },
+    lead: 'Entiendo cómo se construye la tecnología y también cómo se propone, se coordina y se vende.',
+    techTitle: 'Lo técnico',
+    tech: ['Python', 'FastAPI', 'React', 'ETL y datos', 'RPA', 'Arquitectura de software'],
+    bizTitle: 'Coordinación y negocio',
+    biz: ['Gestión de ofertas', 'Investigación de oportunidades', 'Asesoría tecnológica', 'Coordinación entre áreas', 'Scrum', 'Jira', 'Trello'],
+    stories: [
+      { org: 'Indra Group · Ofertas', text: 'Coordino con los equipos de Ofertas y Alianzas la creación y gestión de ofertas de servicios, investigo oportunidades y asesoro a filiales en soluciones tecnológicas.' },
+      { org: 'Arcoprime · ARCOFLOW', text: 'Como único desarrollador, alineé a Gerencia TI y Soporte TI con proveedores como Samsung y Microsoft Azure para llevar el monitoreo a producción.' },
+      { org: 'UNAB · NeoFarma', text: 'Equipo de 6 con Scrum++: ramas por módulo, revisión de diagramas y ajustes según las observaciones de la clienta.' },
+    ],
+    traitsTitle: 'Cómo trabajo',
+    traits: [
+      { name: 'Proactivo', text: 'Vi que la auditoría de pantallas consumía 55 minutos diarios y construí ARCOFLOW para automatizarla.' },
+      { name: 'Líder', text: 'Lideré ARCOFLOW de principio a fin: requisitos, arquitectura, cinco sprints y puesta en producción.' },
+      { name: 'Resiliente', text: 'Cuando la API de MagicINFO fallaba, diseñé un respaldo con bots; cuando el ETL tardaba 18 minutos, lo bajé a 7 segundos.' },
     ],
   },
   arcoflow: {
@@ -53,6 +64,12 @@ const es = {
       { name: 'Extracción de datos', before: 12.5, beforeLabel: '10 – 15 min', after: 1.78, afterLabel: '1 min 47 s' },
       { name: 'Cruce de MACs y limpieza (ETL)', before: 25, beforeLabel: '20 – 30 min', after: 0.12, afterLabel: '7,2 s' },
       { name: 'Deltas y alerta', before: 12.5, beforeLabel: '10 – 15 min', after: 0.05, afterLabel: '3,1 s' },
+    ],
+    galleryTitle: 'De la memoria de título',
+    gallery: [
+      { src: '/img/arcoflow-arquitectura.webp', caption: 'Arquitectura fullstack de ARCOFLOW' },
+      { src: '/img/arcoflow-asis-tobe.webp', caption: 'Proceso antes (manual) y después (automatizado)' },
+      { src: '/img/arcoflow-histograma.webp', caption: 'Línea base: 42 jornadas de auditoría manual, media 54,5 min' },
     ],
     pipeTitle: 'Cómo funciona',
     pipe: [
@@ -87,6 +104,7 @@ const es = {
           'Agentes de aduana, procedencia, transporte y país de fabricación',
           'Revisión de diagramas de secuencia de los casos de uso',
         ],
+        image: { src: '/img/neofarma-productos.webp', alt: 'Pantalla de gestión de productos de NeoFarma' },
         stack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'JavaScript', 'Git (ramas por módulo)'],
       },
     ],
@@ -146,10 +164,21 @@ const en: typeof es = {
   },
   profile: {
     title: 'One profile, two worlds',
-    lead: 'I understand how technology is built, and also how it is proposed and sold.',
-    cards: [
-      { tag: 'IT and development', title: 'I build the solution', text: 'Monitoring platforms, ETL engines, FastAPI services, automation bots (RPA) and React and Power BI dashboards, from architecture to production.' },
-      { tag: 'Technical bids', title: 'I propose the solution', text: 'In the bids area at Indra Group I turn client requirements into clear, competitive IT solution proposals.' },
+    lead: 'I understand how technology is built, and also how it is proposed, coordinated and sold.',
+    techTitle: 'Technical',
+    tech: ['Python', 'FastAPI', 'React', 'ETL and data', 'RPA', 'Software architecture'],
+    bizTitle: 'Coordination and business',
+    biz: ['Bid management', 'Opportunity research', 'Technology advisory', 'Cross-team coordination', 'Scrum', 'Jira', 'Trello'],
+    stories: [
+      { org: 'Indra Group · Bids', text: 'I work with the Bids and Alliances teams to create and manage service offers, research opportunities and advise subsidiaries on technology solutions.' },
+      { org: 'Arcoprime · ARCOFLOW', text: 'As the sole developer, I aligned IT management and IT Support with vendors such as Samsung and Microsoft Azure to take monitoring to production.' },
+      { org: 'UNAB · NeoFarma', text: 'A team of 6 using Scrum++: module branches, diagram reviews and changes based on the client\'s feedback.' },
+    ],
+    traitsTitle: 'How I work',
+    traits: [
+      { name: 'Proactive', text: 'I saw that screen audits took 55 minutes a day and built ARCOFLOW to automate them.' },
+      { name: 'Leader', text: 'I led ARCOFLOW end to end: requirements, architecture, five sprints and go-live.' },
+      { name: 'Resilient', text: 'When the MagicINFO API failed, I designed a bot fallback; when the ETL took 18 minutes, I got it down to 7 seconds.' },
     ],
   },
   arcoflow: {
@@ -169,6 +198,12 @@ const en: typeof es = {
       { name: 'Data extraction', before: 12.5, beforeLabel: '10 – 15 min', after: 1.78, afterLabel: '1 min 47 s' },
       { name: 'MAC matching and cleaning (ETL)', before: 25, beforeLabel: '20 – 30 min', after: 0.12, afterLabel: '7.2 s' },
       { name: 'Deltas and alert', before: 12.5, beforeLabel: '10 – 15 min', after: 0.05, afterLabel: '3.1 s' },
+    ],
+    galleryTitle: 'From the thesis',
+    gallery: [
+      { src: '/img/arcoflow-arquitectura.webp', caption: 'ARCOFLOW fullstack architecture' },
+      { src: '/img/arcoflow-asis-tobe.webp', caption: 'Process before (manual) and after (automated)' },
+      { src: '/img/arcoflow-histograma.webp', caption: 'Baseline: 42 days of manual audits, mean 54.5 min' },
     ],
     pipeTitle: 'How it works',
     pipe: [
@@ -203,6 +238,7 @@ const en: typeof es = {
           'Customs agents, origin, transport and country of manufacture',
           'Review of the use-case sequence diagrams',
         ],
+        image: { src: '/img/neofarma-productos.webp', alt: 'NeoFarma product management screen' },
         stack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'JavaScript', 'Git (module branches)'],
       },
     ],

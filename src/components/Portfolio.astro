@@ -61,12 +61,31 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
 
     <section id="perfil" class="band">
       <div class="head reveal"><h2>{t.profile.title}</h2><p>{t.profile.lead}</p></div>
-      <div class="duo">
-        {t.profile.cards.map((c, i) => (
-          <article class={`card spot reveal ${i === 0 ? 'ti' : 'of'}`} style={`--d:${i + 1}`}>
-            <span class="tag">{c.tag}</span>
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
+      <div class="bridge">
+        <div class="side reveal">
+          <h3>{t.profile.techTitle}</h3>
+          <div class="chips">{t.profile.tech.map((x) => <span>{x}</span>)}</div>
+        </div>
+        <div class="stories">
+          {t.profile.stories.map((st, i) => (
+            <article class="story reveal" style={`--d:${i + 1}`}>
+              <b>{st.org}</b>
+              <p>{st.text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="side biz reveal" style="--d:2">
+          <h3>{t.profile.bizTitle}</h3>
+          <div class="chips">{t.profile.biz.map((x) => <span>{x}</span>)}</div>
+        </div>
+      </div>
+      <h3 class="traits-title reveal">{t.profile.traitsTitle}</h3>
+      <div class="traits">
+        {t.profile.traits.map((tr, i) => (
+          <article class="card spot reveal" style={`--d:${i}`}>
+            <span class="trait-n">{String(i + 1).padStart(2, '0')}</span>
+            <h4>{tr.name}</h4>
+            <p>{tr.text}</p>
           </article>
         ))}
       </div>
@@ -109,6 +128,20 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
         <small>{t.arcoflow.compareNote}</small>
       </div>
 
+      <div class="gallery-wrap">
+        <h3 class="reveal">{t.arcoflow.galleryTitle}</h3>
+        <div class="gallery">
+          {t.arcoflow.gallery.map((g, i) => (
+            <figure class="shot reveal" style={`--d:${i}`}>
+              <button type="button" class="zoom" data-src={g.src} data-caption={g.caption}>
+                <img src={g.src} alt={g.caption} loading="lazy" decoding="async" />
+              </button>
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
       <div class="pipe-wrap">
         <h3 class="reveal">{t.arcoflow.pipeTitle}</h3>
         <ol class="pipe">
@@ -136,6 +169,11 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
               {p.stats.map((st) => <div><b>{st.value}</b><span>{st.label}</span></div>)}
             </div>
           </div>
+          {p.image && (
+            <button type="button" class="zoom proj-img" data-src={p.image.src} data-caption={p.image.alt}>
+              <img src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" />
+            </button>
+          )}
           <div class="proj-side">
             <h4>{p.roleTitle}</h4>
             <ul class="checks">{p.role.map((r) => <li>{r}</li>)}</ul>
@@ -206,6 +244,12 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
       </div>
     </section>
   </main>
+
+  <dialog class="lightbox" id="lightbox">
+    <button type="button" class="lb-close" aria-label="Cerrar / Close">×</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
 
   <footer class="band foot">
     <span>© {new Date().getFullYear()} Benjamín Ávila</span>

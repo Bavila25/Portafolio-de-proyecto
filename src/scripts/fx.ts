@@ -144,6 +144,23 @@ function setupCopy() {
   });
 }
 
+function setupLightbox() {
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
+  if (!dlg) return;
+  const img = dlg.querySelector('img')!;
+  const cap = dlg.querySelector('p')!;
+  document.querySelectorAll<HTMLButtonElement>('.zoom').forEach((b) => {
+    b.addEventListener('click', () => {
+      img.src = b.dataset.src || '';
+      img.alt = b.dataset.caption || '';
+      cap.textContent = b.dataset.caption || '';
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.lb-close')?.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+}
+
 function init() {
   cleanups.forEach((c) => c());
   cleanups = [];
@@ -154,6 +171,7 @@ function init() {
   setupScroll();
   setupTheme();
   setupCopy();
+  setupLightbox();
 }
 
 document.addEventListener('astro:page-load', init);
