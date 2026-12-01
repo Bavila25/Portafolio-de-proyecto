@@ -18,6 +18,5 @@ Estilos en `src/styles/global.css`; animaciones en `src/scripts/fx.ts`.
 ## Publicar
 
 - **Vercel o Netlify:** importa el repositorio; detectan Astro solos (build `npm run build`, salida `dist`).
-- **GitHub Pages:** requiere repositorio público (o plan Pro) y la acción oficial `withastro/action`.
-
-Actualiza `site` en `astro.config.mjs` con la URL final.
+- **GitHub Pages (configurado):** cada push a `main` publica el sitio con `.github/workflows/deploy.yml` en https://bavila25.github.io/Portafolio-de-proyecto/
+- **Vercel o Netlify:** importa el repositorio y borra `base` en `astro.config.mjs`.

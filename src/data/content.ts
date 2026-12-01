@@ -3,6 +3,9 @@
 
 export type Lang = 'es' | 'en';
 
+// Antepone la ruta base del sitio (por ejemplo /Portafolio-de-proyecto en GitHub Pages).
+export const withBase = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
+
 export const contact = {
   email: 'b.pintovila2@gmail.com',
   linkedin: 'https://www.linkedin.com/in/benjamin-avila-bavilv',

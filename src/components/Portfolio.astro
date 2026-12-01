@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { content, contact, type Lang } from '../data/content';
+import { content, contact, withBase, type Lang } from '../data/content';
 
 interface Props { lang: Lang }
 const t = content[Astro.props.lang];
@@ -11,7 +11,7 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
 ---
 <Base title={t.meta.title} description={t.meta.description} lang={t.lang}>
   <header class="nav">
-    <a class="brand" href={t.lang === 'es' ? '/' : '/en/'}><span class="logo">BÁ</span><span>Benjamín Ávila</span></a>
+    <a class="brand" href={withBase(t.lang === 'es' ? '/' : '/en/')}><span class="logo">BÁ</span><span>Benjamín Ávila</span></a>
     <nav class="links">
       <a href="#perfil">{t.nav.profile}</a>
       <a href="#arcoflow">{t.nav.arcoflow}</a>
@@ -21,7 +21,7 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
       <a href="#contacto">{t.nav.contact}</a>
     </nav>
     <div class="tools">
-      <a class="pill" href={t.nav.switchHref} data-lang-switch>{t.nav.switchTo}</a>
+      <a class="pill" href={withBase(t.nav.switchHref)} data-lang-switch>{t.nav.switchTo}</a>
       <button class="pill icon" id="theme" type="button" aria-label={t.nav.theme} title={t.nav.theme}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
@@ -133,8 +133,8 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
         <div class="gallery">
           {t.arcoflow.gallery.map((g, i) => (
             <figure class="shot reveal" style={`--d:${i}`}>
-              <button type="button" class="zoom" data-src={g.src} data-caption={g.caption}>
-                <img src={g.src} alt={g.caption} loading="lazy" decoding="async" />
+              <button type="button" class="zoom" data-src={withBase(g.src)} data-caption={g.caption}>
+                <img src={withBase(g.src)} alt={g.caption} loading="lazy" decoding="async" />
               </button>
               <figcaption>{g.caption}</figcaption>
             </figure>
@@ -170,8 +170,8 @@ const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
             </div>
           </div>
           {p.image && (
-            <button type="button" class="zoom proj-img" data-src={p.image.src} data-caption={p.image.alt}>
-              <img src={p.image.src} alt={p.image.alt} loading="lazy" decoding="async" />
+            <button type="button" class="zoom proj-img" data-src={withBase(p.image.src)} data-caption={p.image.alt}>
+              <img src={withBase(p.image.src)} alt={p.image.alt} loading="lazy" decoding="async" />
             </button>
           )}
           <div class="proj-side">
