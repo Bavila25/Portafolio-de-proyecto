@@ -161,7 +161,9 @@ function setupLightbox() {
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 }
 
+let started = false;
 function init() {
+  started = true;
   cleanups.forEach((c) => c());
   cleanups = [];
   document.documentElement.classList.add('js');
@@ -175,6 +177,9 @@ function init() {
 }
 
 document.addEventListener('astro:page-load', init);
+// Respaldo: si el enrutador no dispara el evento (por ejemplo, en un entorno embebido), inicia igual.
+if (document.readyState !== 'loading') setTimeout(() => { if (!started) init(); }, 300);
+else document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (!started) init(); }, 300));
 // Mantiene el tema elegido al cambiar de idioma.
 document.addEventListener('astro:after-swap', () => {
   try {
