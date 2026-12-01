@@ -5,11 +5,9 @@ import { content, contact, type Lang } from '../data/content';
 interface Props { lang: Lang }
 const t = content[Astro.props.lang];
 
-// Curva ilustrativa del tiempo de auditoría bajando un 96%.
-const pts = [100, 98, 97, 90, 72, 50, 30, 15, 8, 5, 4];
-const W = 300, H = 90;
-const line = pts.map((v, i) => `${(i / (pts.length - 1)) * W},${H - (v / 100) * (H - 8) - 4}`).join(' L');
-const area = `M0,${H} L${line} L${W},${H} Z`;
+// Datos reales de la memoria de título: 55 min manual vs 1 min 57 s automatizado.
+const manualMin = 55, autoMin = 1.95;
+const maxPhase = Math.max(...t.arcoflow.phases.map((p) => p.before));
 ---
 <Base title={t.meta.title} description={t.meta.description} lang={t.lang}>
   <header class="nav">
@@ -52,11 +50,11 @@ const area = `M0,${H} L${line} L${W},${H} Z`;
           <div class="kpi yellow"><b><span data-count="96" data-prefix="−" data-suffix="%">−96%</span></b><span>{t.hero.card.m1}</span></div>
           <div class="kpi"><b><span data-count="1545" data-lang={t.lang}>1.545</span></b><span>{t.hero.card.m2}</span></div>
         </div>
-        <svg class="spark" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-          <path class="area" d={area} />
-          <path class="line" d={`M${line}`} pathLength="1" />
-        </svg>
         <small class="note">{t.hero.card.chart}</small>
+        <div class="vs">
+          <div class="vs-row"><span>{t.hero.card.before}</span><i style={`--w:100%`}></i><b>55 min</b></div>
+          <div class="vs-row win"><span>{t.hero.card.after}</span><i style={`--w:${(autoMin / manualMin) * 100}%`}></i><b>1 min 57 s</b></div>
+        </div>
       </div>
     </section>
 
@@ -88,10 +86,39 @@ const area = `M0,${H} L${line} L${W},${H} Z`;
             <div class="metric card spot reveal" style={`--d:${i + 1}`}>
               <b><span data-count={m.value} data-prefix={m.prefix} data-suffix={m.suffix} data-lang={t.lang}>{m.prefix}{m.value}{m.suffix}</span></b>
               <span>{m.label}</span>
-              <i class="meter" style={`--w:${i === 0 ? 100 : 96}%`}></i>
             </div>
           ))}
         </div>
+      </div>
+
+      <div class="compare reveal">
+        <div class="compare-head">
+          <h3>{t.arcoflow.compareTitle}</h3>
+          <div class="legend"><span class="lg-m">{t.arcoflow.manual}</span><span class="lg-a">{t.arcoflow.auto}</span></div>
+        </div>
+        {t.arcoflow.phases.map((p) => (
+          <div class="phase">
+            <span class="pname">{p.name}</span>
+            <div class="bars">
+              <div class="bar m"><i style={`--w:${(p.before / maxPhase) * 100}%`}></i><b>{p.beforeLabel}</b></div>
+              <div class="bar a"><i style={`--w:${Math.max((p.after / maxPhase) * 100, 0.8)}%`}></i><b>{p.afterLabel}</b></div>
+            </div>
+          </div>
+        ))}
+        <small>{t.arcoflow.compareNote}</small>
+      </div>
+
+      <div class="pipe-wrap">
+        <h3 class="reveal">{t.arcoflow.pipeTitle}</h3>
+        <ol class="pipe">
+          {t.arcoflow.pipe.map((s, i) => (
+            <li class="reveal" style={`--d:${i}`}>
+              <span class="num">{i + 1}</span>
+              <b>{s.name}</b>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 

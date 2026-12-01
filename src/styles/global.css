@@ -205,3 +205,53 @@ h1 { font-size: clamp(40px, 6.2vw, 76px); font-weight: 800; margin: 22px 0 16px;
   .meter::after { transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Antes / después en el hero */
+.dash .note { margin-top: 0; }
+.vs { display: grid; gap: 10px; margin-top: 10px; }
+.vs-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+.vs-row i { height: 26px; border-radius: 6px; background: var(--soft); position: relative; overflow: hidden; }
+.vs-row i::after { content: ""; position: absolute; inset: 0; width: var(--w); background: color-mix(in srgb, var(--ink) 70%, transparent); border-radius: inherit; transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.6, 0, .2, 1) .4s; }
+.vs-row.win i::after { background: var(--yellow); min-width: 8px; }
+.vs-row b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dash.in .vs-row i::after { transform: scaleX(1); }
+
+/* Comparación por fase */
+.compare { margin-top: 48px; padding: clamp(20px, 3vw, 32px); border-radius: 20px; background: color-mix(in srgb, var(--bg) 6%, var(--ink)); border: 1px solid color-mix(in srgb, var(--bg) 16%, transparent); }
+.compare-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.compare h3, .pipe-wrap h3 { font-size: 22px; }
+.legend { display: flex; gap: 16px; font-size: 13px; font-weight: 700; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.lg-m::before { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.lg-a::before { background: var(--yellow); }
+.phase { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 16px; align-items: center; padding-block: 12px; border-top: 1px solid color-mix(in srgb, var(--bg) 12%, transparent); }
+@media (max-width: 640px) { .phase { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.pname { font-weight: 700; }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 10px; align-items: center; }
+.bar i { height: 14px; position: relative; }
+.bar i::after { content: ""; position: absolute; inset: 0; width: var(--w); border-radius: 4px; transform: scaleX(0); transform-origin: left; transition: transform 1.3s cubic-bezier(.6, 0, .2, 1) .2s; }
+.bar.m i::after { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.bar.a i::after { background: var(--yellow); min-width: 6px; transition-delay: .9s; }
+.bar b { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar.a b { color: var(--yellow); }
+.compare.in .bar i::after { transform: scaleX(1); }
+.compare small { display: block; margin-top: 12px; font-size: 13px; opacity: .7; }
+
+/* Pipeline */
+.pipe-wrap { margin-top: 48px; }
+.pipe { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; position: relative; }
+.pipe::before { content: ""; position: absolute; left: 18px; right: 18px; top: 18px; height: 2px; background: repeating-linear-gradient(90deg, var(--yellow) 0 8px, transparent 8px 16px); background-size: 32px 2px; animation: flow 1s linear infinite; opacity: .7; }
+@keyframes flow { to { background-position: 32px 0; } }
+.pipe li { position: relative; }
+.num { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--yellow); color: #101418; font-weight: 800; position: relative; margin-bottom: 12px; box-shadow: 0 0 0 6px var(--ink); }
+.pipe b { display: block; font-size: 17px; margin-bottom: 4px; }
+.pipe p { font-size: 14px; opacity: .8; }
+@media (max-width: 900px) {
+  .pipe { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-left: 0; }
+  .pipe::before { left: 18px; right: auto; top: 18px; bottom: 18px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--yellow) 0 8px, transparent 8px 16px); background-size: 2px 32px; animation-name: flowv; }
+  .pipe li { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 14px; }
+  .num { grid-row: span 2; margin: 0; }
+}
+@keyframes flowv { to { background-position: 0 32px; } }
+@media (prefers-reduced-motion: reduce) { .vs-row i::after, .bar i::after { transform: none; } }
