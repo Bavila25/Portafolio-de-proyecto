@@ -313,3 +313,18 @@ h1 { font-size: clamp(40px, 6.2vw, 76px); font-weight: 800; margin: 22px 0 16px;
 .lightbox img { display: block; max-width: 100%; max-height: 80vh; border-radius: 12px; background: #fff; }
 .lightbox p { color: #fff; margin-top: 10px; font-weight: 600; }
 .lb-close { position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--yellow); color: #101418; font-size: 24px; font-weight: 800; cursor: pointer; }
+
+/* Diseño centrado */
+.hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; min-height: 0; padding-top: clamp(56px, 9vw, 120px); gap: 48px; }
+.hero-copy { max-width: 860px; display: flex; flex-direction: column; align-items: center; }
+.hero h1 { max-width: 16ch; }
+.intro { margin-inline: auto; max-width: 64ch; }
+.hero .cta, .facts { justify-content: center; }
+.dash { width: 100%; max-width: 680px; text-align: left; }
+.head { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 12px; }
+.head p { max-width: 60ch; }
+#habilidades > h2, .traits-title { text-align: center; }
+.contact-box { text-align: center; }
+.contact-box p { margin-inline: auto; }
+.contact-box .cta { justify-content: center; }
+.facts li:first-child { color: var(--ink); font-weight: 800; }

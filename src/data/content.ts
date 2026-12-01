@@ -18,14 +18,14 @@ const es = {
   },
   nav: { profile: 'Perfil', arcoflow: 'ARCOFLOW', projects: 'Proyectos', experience: 'Experiencia', skills: 'Habilidades', contact: 'Contacto', switchTo: 'EN', switchHref: '/en/', theme: 'Cambiar tema' },
   hero: {
-    status: 'Disponible para trabajo full-time',
+    status: 'Ingeniero egresando · Disponible para trabajo full-time',
     title: 'Convierto datos operativos en decisiones.',
     roles: ['Ingeniero en Computación', 'Desarrollador Fullstack', 'TI y ofertas técnicas'],
     intro:
-      'Combino desarrollo de software con visión de negocio: construyo automatización, APIs y dashboards que ahorran horas de trabajo, y sé traducir necesidades de clientes en propuestas técnicas.',
+      'Ingeniero en Computación e Informática, egresando en diciembre de 2026, con más de 2 años de experiencia profesional en TI, ofertas técnicas y atención a clientes. Construyo automatización, APIs y dashboards que ahorran horas de trabajo, y traduzco necesidades de negocio en soluciones.',
     ctaPrimary: 'Ver ARCOFLOW',
     ctaSecondary: 'Contactar',
-    facts: ['Santiago, Chile', 'Inglés C2', 'Egreso dic. 2026'],
+    facts: ['+2 años de experiencia', 'Egreso dic. 2026', 'Inglés C2', 'Santiago, Chile'],
     card: { label: 'Proyecto destacado · ARCOFLOW', m1: 'menos tiempo de auditoría', m2: 'terminales monitoreados', chart: 'Minutos por ciclo de monitoreo', before: 'Manual', after: 'ARCOFLOW' },
   },
   profile: {
@@ -152,14 +152,14 @@ const en: typeof es = {
   },
   nav: { profile: 'Profile', arcoflow: 'ARCOFLOW', projects: 'Projects', experience: 'Experience', skills: 'Skills', contact: 'Contact', switchTo: 'ES', switchHref: '/', theme: 'Toggle theme' },
   hero: {
-    status: 'Open to full-time roles',
+    status: 'Graduating engineer · Open to full-time roles',
     title: 'I turn operational data into decisions.',
     roles: ['Computer Engineer', 'Fullstack Developer', 'IT and technical bids'],
     intro:
-      'I combine software development with business sense: I build automation, APIs and dashboards that save hours of work, and I know how to turn client needs into technical proposals.',
+      'Computer Engineer graduating in December 2026, with over 2 years of professional experience in IT, technical bids and client service. I build automation, APIs and dashboards that save hours of work, and turn business needs into solutions.',
     ctaPrimary: 'See ARCOFLOW',
     ctaSecondary: 'Get in touch',
-    facts: ['Santiago, Chile', 'English C2', 'Graduating Dec 2026'],
+    facts: ['2+ years of experience', 'Graduating Dec 2026', 'English C2', 'Santiago, Chile'],
     card: { label: 'Featured project · ARCOFLOW', m1: 'less audit time', m2: 'terminals monitored', chart: 'Minutes per monitoring cycle', before: 'Manual', after: 'ARCOFLOW' },
   },
   profile: {
